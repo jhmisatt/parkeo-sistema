@@ -1,0 +1,287 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #111827;
+    color: #f3f4f6;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    line-height: 1.5;
+}
+
+h1, h2, h3 {
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 800;
+}
+
+.navbar {
+    background-color: #1a1a2e;
+    border-bottom: 2px solid #4ade80;
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h1 {
+    color: #4ade80;
+    font-size: 24px;
+    letter-spacing: 1.5px;
+}
+
+#info-usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.contenedor {
+    max-width: 1120px;
+    margin: 28px auto;
+    padding: 0 20px;
+}
+
+.oculto {
+    display: none !important;
+}
+
+.tarjeta-auth {
+    max-width: 430px;
+    margin: 40px auto;
+    background-color: #1a1a2e;
+    padding: 28px;
+    border-radius: 14px;
+    border: 1px solid #2d3748;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.tab {
+    flex: 1;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 10px 14px;
+    background-color: #111827;
+    border: 1px solid #2d3748;
+    border-radius: 10px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #9ca3af;
+    cursor: pointer;
+}
+
+.tab.activo {
+    background-color: #4ade80;
+    color: #111827;
+    border-color: #4ade80;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    font-size: 13px;
+    color: #d1d5db;
+}
+
+input {
+    min-height: 44px;
+    padding: 10px 14px;
+    background-color: #111827;
+    color: #ffffff;
+    border: 1px solid #374151;
+    border-radius: 10px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 14px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #4ade80;
+}
+
+.btn-primario {
+    min-height: 44px;
+    min-width: 44px;
+    background-color: #4ade80;
+    color: #111827;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+.btn-primario:hover {
+    background-color: #28A745;
+    color: #ffffff;
+}
+
+.btn-secundario {
+    min-height: 44px;
+    min-width: 44px;
+    background-color: #D93025;
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.mensaje {
+    margin-top: 16px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.grid-panel {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 24px;
+}
+
+.bloque {
+    background-color: #1a1a2e;
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid #2d3748;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.margen-superior {
+    margin-top: 24px;
+}
+
+h2 {
+    font-size: 19px;
+    margin-bottom: 14px;
+    color: #4ade80;
+}
+
+.leyenda {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    font-size: 12px;
+}
+
+.badge-libre {
+    background-color: #28A745;
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 8px;
+}
+
+.badge-reservado {
+    background-color: #FFD32C;
+    color: #111827;
+    padding: 4px 10px;
+    border-radius: 8px;
+}
+
+.badge-ocupado {
+    background-color: #D93025;
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 8px;
+}
+
+.grid-celdas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.celda {
+    min-height: 84px;
+    min-width: 44px;
+    padding: 14px;
+    border-radius: 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.celda.libre {
+    background-color: #28A745;
+    color: #ffffff;
+    border: 2px solid #4ade80;
+}
+
+.celda.reservado {
+    background-color: #FFD32C;
+    color: #111827;
+    cursor: not-allowed;
+}
+
+.celda.ocupado {
+    background-color: #D93025;
+    color: #ffffff;
+    cursor: not-allowed;
+}
+
+.ticket {
+    margin-top: 16px;
+    padding: 16px;
+    background-color: #111827;
+    border: 2px dashed #4ade80;
+    border-radius: 12px;
+    color: #f3f4f6;
+    font-size: 13px;
+}
+
+.tabla-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    padding: 12px;
+    text-align: left;
+    background-color: #111827;
+    color: #4ade80;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 14px;
+}
+
+td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #2d3748;
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    .grid-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-celdas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

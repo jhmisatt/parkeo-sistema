@@ -1,0 +1,16 @@
+{
+  "name": "parkeo-sistema-integrado",
+  "version": "1.0.0",
+  "description": "Sistema web modular para gestion inteligente de parqueaderos - Parkeo (SENA ADSO)",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "test": "node --test tests/parkeo.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "mysql2": "^3.9.1"
+  }
+}

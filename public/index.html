@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parkeo - Gestión Inteligente de Parqueaderos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <h1>PARKEO</h1>
+        <div id="info-usuario" class="oculto">
+            <span id="nombre-sesion"></span>
+            <button id="btn-cerrar-sesion" class="btn-secundario">Salir</button>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <!-- SECCIÓN 1: AUTENTICACIÓN (LOGIN Y REGISTRO) -->
+        <section id="vista-auth" class="tarjeta-auth">
+            <div class="tabs">
+                <button id="tab-login" class="tab activo">Iniciar Sesión</button>
+                <button id="tab-registro" class="tab">Registrarse</button>
+            </div>
+
+            <form id="form-login">
+                <label for="login-usuario">Usuario</label>
+                <input type="text" id="login-usuario" placeholder="Ej. juanperez" required>
+                <label for="login-contrasena">Contraseña</label>
+                <input type="password" id="login-contrasena" placeholder="••••••" required>
+                <button type="submit" class="btn-primario">Ingresar a Parkeo</button>
+            </form>
+
+            <form id="form-registro" class="oculto">
+                <label for="reg-nombre">Nombre Completo</label>
+                <input type="text" id="reg-nombre" placeholder="Ej. Juan Pérez" required>
+                <label for="reg-usuario">Usuario</label>
+                <input type="text" id="reg-usuario" placeholder="Ej. juanperez" required>
+                <label for="reg-contrasena">Contraseña</label>
+                <input type="password" id="reg-contrasena" placeholder="Mínimo 4 caracteres" required>
+                <button type="submit" class="btn-primario">Crear Cuenta</button>
+            </form>
+
+            <p id="mensaje-auth" class="mensaje"></p>
+        </section>
+
+        <!-- SECCIÓN 2: PANEL INTEGRADO DE ESPACIOS Y RESERVAS -->
+        <section id="vista-panel" class="oculto">
+            <div class="grid-panel">
+                <!-- Mapa de Celdas -->
+                <div class="bloque">
+                    <h2>1. Disponibilidad de Celdas</h2>
+                    <div class="leyenda">
+                        <span class="badge-libre">Libre</span>
+                        <span class="badge-reservado">Reservado</span>
+                        <span class="badge-ocupado">Ocupado</span>
+                    </div>
+                    <div id="grid-espacios" class="grid-celdas"></div>
+                </div>
+
+                <!-- Formulario de Reserva -->
+                <div class="bloque">
+                    <h2>2. Reservar Espacio</h2>
+                    <form id="form-reserva">
+                        <label for="res-celda-texto">Celda Seleccionada</label>
+                        <input type="text" id="res-celda-texto" placeholder="Toca una celda verde disponible" readonly required>
+                        <input type="hidden" id="res-id-espacio">
+
+                        <label for="res-placa">Placa del Vehículo</label>
+                        <input type="text" id="res-placa" placeholder="Ej. ABC123" maxlength="10" required>
+
+                        <label for="res-horas">Horas Estimadas</label>
+                        <input type="number" id="res-horas" value="1" min="1" max="24" required>
+
+                        <button type="submit" class="btn-primario">Confirmar Reserva</button>
+                    </form>
+                    <div id="ticket-generado" class="ticket oculto"></div>
+                </div>
+            </div>
+
+            <!-- Tabla de Reservas Activas -->
+            <div class="bloque margen-superior">
+                <h2>3. Reservas Activas</h2>
+                <div class="tabla-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ticket</th>
+                                <th>Celda</th>
+                                <th>Placa</th>
+                                <th>Horas</th>
+                                <th>Total</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-reservas"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
